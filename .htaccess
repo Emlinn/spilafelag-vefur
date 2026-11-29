@@ -1,0 +1,52 @@
+# Spilafélag Vestfjarða on the Plesk host (Apache or LiteSpeed).
+# The repository is deployed as the site's document root (httpdocs). Only files
+# under public/ are ever sent as they are; everything else, including every
+# page, goes to index.php, so the PHP source, data/ and the Node files are never
+# reachable.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Already mapped into public/ or to the front controller: stop (no loops).
+    RewriteRule ^public/ - [L]
+    RewriteRule ^index\.php$ - [L]
+
+    # Plain files under public/ are sent by the web server: fast, and video
+    # Range requests work. Pages (.html) always go through PHP, which fills in
+    # <base href> and the ?v= cache-busting, and only answers pretty URLs.
+    RewriteCond $1 !\.html$
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+    RewriteRule ^(.+)$ public/$1 [L]
+
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# The same headers the PHP pages send, for the files the web server sends itself.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set X-Frame-Options "DENY"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    <FilesMatch "\.(css|js|svg|png|jpg|webp|ico|woff2|json|pdf|txt|xml)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+    <FilesMatch "\.(mp4|webm)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType video/webm .webm
+    AddCharset utf-8 .css .js .json .txt .xml
+</IfModule>
+
+# Compression for text (nginx did this with gzip on the old server).
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

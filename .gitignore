@@ -7,3 +7,10 @@ node_modules/
 !/public/img/*.mp4
 originals/
 *.mov
+
+# PHP: real settings on the web host (see app/config.php)
+app/config.local.php
+
+# side-by-side test databases and logs
+test/parity/db/
+test/parity/*.log

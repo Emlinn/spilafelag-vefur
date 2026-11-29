@@ -29,7 +29,27 @@ grant) — no code needed. Page copy is in `public/*.html`, styles in
 **Live:** https://spilvest.is (dashboard: https://stjorn.spilvest.is).
 Emil updates it from his machine with `deploy/deploy.sh`.
 
-## Pages
+## PHP version (branch `php`, in progress)
+
+The site is moving to the club's Plesk web host, which runs PHP, not Node. The PHP
+version sits beside the Node one and does exactly the same thing: same pages, same
+API answers, same database file (`data/vefur.db`), same password and session formats,
+so either can open the other's database.
+
+| Node | PHP |
+|---|---|
+| `server.js` | `index.php` (front controller) + `.htaccess` (web host) / `router.php` (local) |
+| `db.js`, `adild.js`, `kennitala.js` | `app/db.php`, `app/adild.php`, `app/kennitala.php` |
+| environment variables | `app/config.local.php` on the host (see `app/config.php`); env vars still win |
+| `npm run felagar -- …` | `php scripts/felagar.php …` |
+
+Run locally with `npm run dev:php` (PHP 8.2+ with sqlite3, curl, mbstring, sodium). `npm run test:php`
+starts both versions on throwaway databases, sends each the same ~120 requests and fails on any difference
+in status, headers, body or resulting database. **When you change `server.js`, make the same change in PHP
+and run it.** Differences by design: login/application throttling is counted in the database (PHP keeps
+nothing in memory between requests), the dashboard's news/events lists are cached in a file next to the
+database, and on the host the web server sends plain files under `public/` itself (headers in `.htaccess`).
+
 
 | URL | File | |
 |---|---|---|
