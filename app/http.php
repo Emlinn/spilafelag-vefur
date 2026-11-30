@@ -15,7 +15,7 @@ const SECURITY_HEADERS = [
     'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=()',
     'Content-Security-Policy' =>
         "default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; " .
-        "img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+        "img-src 'self' data: https://cards.scryfall.io; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
 ];
 
 const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS | JSON_INVALID_UTF8_SUBSTITUTE;

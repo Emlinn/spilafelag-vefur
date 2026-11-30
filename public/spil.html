@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spilin · Spilafélag Vestfjarða</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="spil.css">
+  <script src="site.js" type="module"></script>
+  <script src="spil.js" type="module"></script>
+</head>
+<body class="spil">
+  <a class="skip-link" href="felagar/spil#efni">Fara beint í efnið</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="./" aria-label="Spilafélag Vestfjarða, forsíða">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+        <span class="brand-name">Spilafélag Vestfjarða</span>
+      </a>
+      <nav class="nav-center" aria-label="Aðalvalmynd">
+        <a class="nav-link" href="felagar">Félagssvæði</a>
+        <a class="nav-link" href="felagar/spil" aria-current="page">Spilin</a>
+      </nav>
+      <div class="nav-right"><button id="utskraning" class="btn small ghost" type="button">Skrá út</button></div>
+    </div>
+  </header>
+
+  <main id="efni" class="page sp-page">
+    <div class="glow" aria-hidden="true"><img src="img/fjord.svg" alt=""></div>
+    <div class="wrap sp-wrap">
+      <p class="sample-note">Sýnishorn: hér er allt tilbúið, söfnin og félagarnir eru uppdiktuð. Ekkert sem þú gerir hér er vistað.</p>
+
+      <div class="sp-head">
+        <h1>Spilin</h1>
+        <nav class="sp-tabs" aria-label="Hlutar">
+          <a href="felagar/spil#safn" data-tab="safn">Safnið mitt</a>
+          <a href="felagar/spil#oskalisti" data-tab="oskalisti">Óskalisti <span class="sp-count" data-c="matches"></span></a>
+          <a href="felagar/spil#felagsmappa" data-tab="felagsmappa">Félagsmappan</a>
+        </nav>
+      </div>
+
+      <!-- ── Safnið mitt ─────────────────────────────────────────── -->
+      <section class="sp-panel" data-panel="safn" hidden>
+        <aside class="sp-binders" aria-label="Möppur">
+          <ul data-r="binders"></ul>
+          <button class="sp-new-binder" type="button" data-a="new-binder">+ Ný mappa</button>
+        </aside>
+
+        <div class="sp-main">
+          <div class="sp-binder-head" data-r="binder-head"></div>
+
+          <div class="sp-toolbar">
+            <label class="sp-search"><span class="sr-only">Leita í möppunni</span>
+              <input type="search" placeholder="Leita í möppunni…" data-f="q">
+            </label>
+            <div class="sp-view" role="group" aria-label="Útlit">
+              <button type="button" data-view="grid" aria-pressed="true">Myndir</button>
+              <button type="button" data-view="list" aria-pressed="false">Listi</button>
+            </div>
+            <button class="btn small ghost" type="button" data-a="import">Flytja inn</button>
+            <button class="btn small" type="button" data-a="add">Bæta við spilum</button>
+          </div>
+          <div class="sp-tagbar" data-r="tagbar"></div>
+
+          <div data-r="collection"></div>
+        </div>
+
+        <div class="sp-selbar" data-r="selbar" hidden>
+          <span data-r="selcount"></span>
+          <button class="btn small ghost" type="button" data-a="sel-move">Færa í…</button>
+          <button class="btn small ghost" type="button" data-a="sel-tag">Merkja…</button>
+          <button class="btn small ghost" type="button" data-a="sel-clear">Hætta við</button>
+        </div>
+      </section>
+
+      <!-- ── Óskalisti ───────────────────────────────────────────── -->
+      <section class="sp-panel sp-wish" data-panel="oskalisti" hidden>
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <p class="sp-lede">Settu á listann spil sem þig vantar. Þú sérð strax hvort einhver í félaginu á þau til skipta.</p>
+            <button class="btn small" type="button" data-a="wish-add">Bæta á óskalistann</button>
+          </div>
+          <ul class="sp-wishlist" data-r="wishlist"></ul>
+        </div>
+        <aside class="sp-side">
+          <section class="form m-card">
+            <h2>Áhugi á þínum spilum</h2>
+            <ul class="sp-notes" data-r="interest"></ul>
+            <p class="sp-hint">Spjallið saman á næsta spilakvöldi og skiptið þar.</p>
+          </section>
+          <section class="form m-card">
+            <h2>Aðrir vilja frá þér</h2>
+            <ul class="sp-notes" data-r="wanted"></ul>
+          </section>
+        </aside>
+      </section>
+
+      <!-- ── Félagsmappan ────────────────────────────────────────── -->
+      <section class="sp-panel sp-club" data-panel="felagsmappa" hidden>
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <label class="sp-search wide"><span class="sr-only">Leita hjá félögum</span>
+              <input type="search" placeholder="Leita að spili hjá félögum…" data-f="cq">
+            </label>
+            <div class="sp-view" role="group" aria-label="Sýna">
+              <button type="button" data-scope="trade" aria-pressed="true">Til skipta</button>
+              <button type="button" data-scope="all" aria-pressed="false">Öll sýnd söfn</button>
+            </div>
+          </div>
+          <div class="sp-people" data-r="people"></div>
+          <div data-r="club"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- card details -->
+    <dialog class="m-dialog sp-dialog" id="kort" aria-labelledby="kort-titill">
+      <div class="form sp-card-detail" data-r="detail"></div>
+    </dialog>
+
+    <!-- add cards -->
+    <dialog class="m-dialog sp-dialog" id="baeta" aria-labelledby="baeta-titill">
+      <form class="form" data-r="add-form">
+        <h2 id="baeta-titill">Bæta við spilum</h2>
+        <div class="field">
+          <label for="baeta-leit">Spil</label>
+          <input id="baeta-leit" type="text" autocomplete="off" placeholder="Byrjaðu að skrifa nafn…" data-f="addq">
+          <ul class="sp-suggest" data-r="suggest"></ul>
+        </div>
+        <div class="sp-picked" data-r="picked" hidden></div>
+        <div class="row">
+          <div class="field"><label for="baeta-fjoldi">Fjöldi</label><input id="baeta-fjoldi" type="number" min="1" value="1" class="sp-num"></div>
+          <div class="field"><label for="baeta-astand">Ástand</label>
+            <select id="baeta-astand"><option>NM</option><option>LP</option><option>MP</option><option>HP</option></select></div>
+        </div>
+        <div class="field"><label for="baeta-mappa">Mappa</label><select id="baeta-mappa" data-r="binder-select"></select></div>
+        <label class="sp-check"><input type="checkbox" id="baeta-foil"> Foil</label>
+        <div class="form-foot">
+          <button class="btn small ghost" type="button" data-close>Hætta við</button>
+          <button class="btn small" type="submit">Bæta við</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- import -->
+    <dialog class="m-dialog sp-dialog" id="flytja" aria-labelledby="flytja-titill">
+      <form class="form" method="dialog">
+        <h2 id="flytja-titill">Flytja inn safn</h2>
+        <p>Úr Moxfield, ManaBox, Deckbox eða TCGplayer: sæktu safnið sem CSV-skrá þar og settu hana hér. Einfaldur listi virkar líka, ein lína á spil: <code>2 Sol Ring</code>.</p>
+        <div class="field"><label for="flytja-skra">Skrá</label><input id="flytja-skra" type="file" accept=".csv,.txt"></div>
+        <div class="field"><label for="flytja-texti">…eða límdu listann hér</label><textarea id="flytja-texti" placeholder="4 Lightning Bolt&#10;1 Sol Ring (TRC) 499"></textarea></div>
+        <div class="field"><label for="flytja-mappa">Í möppuna</label><select id="flytja-mappa" data-r="binder-select"></select></div>
+        <div class="form-foot">
+          <button class="btn small ghost" type="submit" value="cancel">Hætta við</button>
+          <button class="btn small" type="submit" value="ok">Flytja inn</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- move / tag picker -->
+    <dialog class="m-dialog sp-dialog small" id="velja" aria-labelledby="velja-titill">
+      <div class="form" data-r="picker"></div>
+    </dialog>
+
+    <div class="sp-toast" role="status" aria-live="polite" data-r="toast" hidden></div>
+  </main>
+</body>
+</html>

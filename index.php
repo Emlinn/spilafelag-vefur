@@ -27,6 +27,7 @@ const PAGES = [
     '/ganga-i-felagid' => 'ganga-i-felagid.html',
     '/innskraning' => 'innskraning.html',
     '/felagar' => 'felagar.html',
+    '/felagar/spil' => 'spil.html',
     '/personuvernd' => 'personuvernd.html',
     '/frettir' => 'frettir.html',
     // English
@@ -356,6 +357,7 @@ try {
     if ($method !== 'GET' && $method !== 'HEAD') send(405, 'Method not allowed');
 
     $signedIn = fn () => session_member(session_token()) !== null;
+    if ($path === '/felagar/spil' && !cfg('OPID_SYNISHORN') && !$signedIn()) send(302, '', ['Location' => "$base/innskraning?aftur=felagar/spil"]);
     if ($path === '/felagar' && !$signedIn()) send(302, '', ['Location' => "$base/innskraning?aftur=felagar"]);
     if ($path === '/en/members' && !$signedIn()) send(302, '', ['Location' => "$base/en/login?aftur=en/members"]);
     if ($path === '/innskraning' && $signedIn()) send(302, '', ['Location' => "$base/felagar"]);

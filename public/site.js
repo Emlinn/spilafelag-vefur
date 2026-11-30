@@ -250,7 +250,7 @@ if (login) {
       const r = await post('api/innskraning', { email: login.elements.email.value, password: login.elements.password.value });
       if (r.ok) {
         const back = new URLSearchParams(location.search).get('aftur');
-        location.href = /^(en\/)?[a-z-]+$/.test(back ?? '') ? back : L('felagar', 'en/members'); // a bare page name only — never an outside URL
+        location.href = /^(en\/)?[a-z-]+(\/[a-z-]+)?$/.test(back ?? '') ? back : L('felagar', 'en/members'); // a bare page name only — never an outside URL
         return;
       }
       alert.textContent = r.data.error ?? L('Innskráning tókst ekki.', 'Sign-in failed.'); alert.hidden = false; alert.tabIndex = -1; alert.focus();

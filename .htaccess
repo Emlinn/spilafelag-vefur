@@ -30,7 +30,7 @@ DirectoryIndex index.php
     Header always set Referrer-Policy "same-origin"
     Header always set X-Frame-Options "DENY"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cards.scryfall.io; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
     Header always set Strict-Transport-Security "max-age=31536000"
     <FilesMatch "\.(css|js|svg|png|jpg|webp|ico|woff2|json|pdf|txt|xml)$">
         Header set Cache-Control "public, max-age=3600"

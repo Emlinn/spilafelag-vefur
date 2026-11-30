@@ -22,6 +22,7 @@ const DEFAULTS = [
     'DB_PATH' => '',           // '' = data/vefur.db in the site folder
     'STJORNBORD_URL' => '',    // '' = this site decides membership on its own
     'INNRI_LYKILL' => '',
+    'OPID_SYNISHORN' => false, // true = /felagar/spil (the trading mockup) opens without signing in; test sites only
 ];
 
 function config(): array
@@ -37,7 +38,7 @@ function config(): array
     }
     // The Node server's NODE_ENV=production means the same as PROD.
     if (getenv('NODE_ENV') === 'production') $cfg['PROD'] = true;
-    foreach (['PROD', 'TRUST_PROXY'] as $k) {
+    foreach (['PROD', 'TRUST_PROXY', 'OPID_SYNISHORN'] as $k) {
         $cfg[$k] = $cfg[$k] === true || $cfg[$k] === '1' || $cfg[$k] === 'true';
     }
     $cfg['BASE_PATH'] = rtrim((string) $cfg['BASE_PATH'], '/');
