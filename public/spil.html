@@ -60,8 +60,8 @@
               <button type="button" data-view="grid" aria-pressed="true">Myndir</button>
               <button type="button" data-view="list" aria-pressed="false">Listi</button>
             </div>
-            <button class="btn small ghost" type="button" data-a="import">Flytja inn</button>
-            <button class="btn small" type="button" data-a="add">Bæta við spilum</button>
+            <button class="btn small ghost" type="button" data-a="import">Flytja inn lista</button>
+            <button class="btn small" type="button" data-a="add">Bæta við spili</button>
           </div>
           <div class="sp-tagbar" data-r="tagbar"></div>
 
@@ -81,7 +81,8 @@
         <div class="sp-main">
           <div class="sp-toolbar">
             <p class="sp-lede">Settu á listann spil sem þig vantar. Þú sérð strax hvort einhver í félaginu á þau til skipta.</p>
-            <button class="btn small" type="button" data-a="wish-add">Bæta á óskalistann</button>
+            <button class="btn small ghost" type="button" data-a="wish-import">Flytja inn lista</button>
+            <button class="btn small" type="button" data-a="wish-add">Bæta við spili</button>
           </div>
           <ul class="sp-wishlist" data-r="wishlist"></ul>
         </div>
@@ -131,6 +132,7 @@
           <ul class="sp-suggest" data-r="suggest"></ul>
         </div>
         <div class="sp-picked" data-r="picked" hidden></div>
+        <p class="sp-hint">Mörg í einu? <button class="link-btn" type="button" data-a="add-to-import">Límdu inn lista</button></p>
         <div class="row">
           <div class="field"><label for="baeta-fjoldi">Fjöldi</label><input id="baeta-fjoldi" type="number" min="1" value="1" class="sp-num"></div>
           <div class="field"><label for="baeta-astand">Ástand</label>
@@ -147,17 +149,32 @@
 
     <!-- import -->
     <dialog class="m-dialog sp-dialog" id="flytja" aria-labelledby="flytja-titill">
-      <form class="form" method="dialog">
-        <h2 id="flytja-titill">Flytja inn safn</h2>
-        <p>Úr Moxfield, ManaBox, Deckbox eða TCGplayer: sæktu safnið sem CSV-skrá þar og settu hana hér. Einfaldur listi virkar líka, ein lína á spil: <code>2 Sol Ring</code>.</p>
-        <div class="field"><label for="flytja-skra">Skrá</label><input id="flytja-skra" type="file" accept=".csv,.txt"></div>
-        <div class="field"><label for="flytja-texti">…eða límdu listann hér</label><textarea id="flytja-texti" placeholder="4 Lightning Bolt&#10;1 Sol Ring (TRC) 499"></textarea></div>
-        <div class="field"><label for="flytja-mappa">Í möppuna</label><select id="flytja-mappa" data-r="binder-select"></select></div>
+      <!-- step 1: the list -->
+      <form class="form" data-r="imp-form" novalidate>
+        <h2 id="flytja-titill">Flytja inn lista</h2>
+        <p data-r="imp-lede">Mörg spil í einu. Límdu inn lista, eina línu á spil, eða settu inn CSV-skrá úr Moxfield, ManaBox, Deckbox eða TCGplayer.</p>
+        <div class="field"><label for="flytja-texti">Listinn</label>
+          <textarea id="flytja-texti" class="sp-imp-text" spellcheck="false" placeholder="4 Lightning Bolt&#10;1 Sol Ring (TRC) 499&#10;2x Counterspell&#10;1 Rhystic Study *F*"></textarea></div>
+        <div class="field"><label for="flytja-skra">…eða CSV-skrá</label><input id="flytja-skra" type="file" accept=".csv,.txt,text/csv,text/plain"></div>
+        <div class="field" data-r="imp-binder-field"><label for="flytja-mappa">Í möppuna</label><select id="flytja-mappa" data-r="binder-select"></select>
+          <small class="sp-hint">Spil sem eru merkt til skipta í Deckbox eða Moxfield fara beint í Skiptimöppuna.</small></div>
+        <p class="alert" data-r="imp-error" hidden></p>
         <div class="form-foot">
-          <button class="btn small ghost" type="submit" value="cancel">Hætta við</button>
-          <button class="btn small" type="submit" value="ok">Flytja inn</button>
+          <button class="btn small ghost" type="button" data-close>Hætta við</button>
+          <button class="btn small" type="submit" data-r="imp-go">Lesa listann</button>
         </div>
       </form>
+      <!-- step 2: what was found -->
+      <div class="form" data-r="imp-review" hidden>
+        <h2>Yfirlit</h2>
+        <p data-r="imp-summary"></p>
+        <div class="sp-imp-miss" data-r="imp-miss" hidden></div>
+        <div class="sp-imp-table" data-r="imp-table"></div>
+        <div class="form-foot">
+          <button class="btn small ghost" type="button" data-a="imp-back">Til baka</button>
+          <button class="btn small" type="button" data-a="imp-save" data-r="imp-save"></button>
+        </div>
+      </div>
     </dialog>
 
     <!-- move / tag picker -->

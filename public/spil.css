@@ -190,3 +190,17 @@ code { font-size: 0.9em; background: rgba(255, 255, 255, 0.08); padding: 1px 5px
   .sp-tabs a { flex: 1 1 auto; justify-content: center; padding: 9px 6px; font-size: 13px; white-space: nowrap; }
   .sp-table .hide-sm { display: none; }
 }
+
+/* import a list */
+dialog#flytja { width: min(720px, calc(100vw - 32px)); }
+.sp-imp-text { min-height: 180px !important; font: 13.5px/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace !important; }
+.sp-dialog input[type='file'] { font: 400 14px/1.4 var(--sans); color: var(--muted); }
+.sp-dialog input[type='file']::file-selector-button { margin-right: 10px; padding: 8px 12px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: var(--fg); font: 500 13px/1 var(--sans); cursor: pointer; }
+.sp-imp-table { max-height: min(46vh, 420px); overflow: auto; margin: 0 -4px; padding: 0 4px; }
+.sp-imp-table .thumb { display: flex; align-items: center; gap: 10px; }
+.sp-imp-table .thumb img { width: 30px; border-radius: 2px; }
+.sp-imp-table td { vertical-align: middle; }
+.sp-imp-miss { padding: 12px 14px; border-radius: 12px; background: rgba(255, 138, 122, 0.08); font-size: 14px; }
+.sp-imp-miss p { margin: 0 0 6px; color: var(--danger) !important; }
+.sp-imp-miss ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 3px; max-height: 120px; overflow: auto; }
+.field .sp-hint { margin-top: 2px; }

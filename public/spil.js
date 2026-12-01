@@ -2,6 +2,7 @@
 // SÝNISHORN: everything runs on made-up data in memory; nothing is saved yet.
 
 import { CARDS } from './spil-synishorn.js';
+import { parseList, mergeRows } from './spil-listi.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -353,7 +354,7 @@ document.addEventListener('change', (e) => {
   if (t.dataset.a === 'toggle-visible') { binderOf(st.binder).visible = t.checked; renderBinders(); toast(t.checked ? 'Félagar sjá nú þessa möppu.' : 'Mappan er nú bara fyrir þig.'); }
   if (t.dataset.move) {
     const c = copies.find((x) => x.id === Number(t.dataset.move)); c.binder = t.value;
-    toast(`${c.name} fært í ${binderOf(t.value).name}.`); render(); openCard(c.name);
+    toast(`${c.name} fært í möppuna ${binderOf(t.value).name}.`); render(); openCard(c.name);
   }
 });
 
@@ -390,7 +391,7 @@ document.addEventListener('click', (e) => {
 
   if (d.moveto) {
     for (const id of pickMove.ids) copies.find((c) => c.id === id).binder = d.moveto;
-    toast(`${pickMove.ids.length} spil færð í ${binderOf(d.moveto).name}.`);
+    toast(`${pickMove.ids.length} spil færð í möppuna ${binderOf(d.moveto).name}.`);
     st.sel.clear(); $('#velja').close(); render(); return;
   }
   if (d.toggletag) {
@@ -420,7 +421,11 @@ document.addEventListener('click', (e) => {
     case 'add': openAdd(false); break;
     case 'wish-add': openAdd(true); break;
     case 'printings': toast('Í alvöru útgáfunni velurðu hér úr öllum útgáfum spilsins.'); break;
-    case 'import': fillBinderSelects(); $('#flytja').showModal(); break;
+    case 'import': openImport(false); break;
+    case 'wish-import': openImport(true); break;
+    case 'add-to-import': { const wish = addWish; $('#baeta').close(); openImport(wish); break; }
+    case 'imp-back': R('imp-review').hidden = true; R('imp-form').hidden = false; break;
+    case 'imp-save': saveImport(); break;
     case 'new-binder': pickNewBinder(); break;
     case 'sel-move': pickMove([...st.sel]); break;
     case 'sel-tag': pickTag([...st.sel]); break;
@@ -453,10 +458,131 @@ R('add-form').addEventListener('submit', (e) => {
   }
   const binder = $('#baeta-mappa').value;
   copies.push({ id: nextId++, name: addPick.name, binder, qty, foil: $('#baeta-foil').checked, cond: $('#baeta-astand').value, tags: [] });
-  toast(`${qty} × ${addPick.name} komið í ${binderOf(binder).name}.`);
+  toast(`${qty} × ${addPick.name} komið í möppuna ${binderOf(binder).name}.`);
   $('#baeta').close(); render();
 });
-$('#flytja').addEventListener('close', () => { if ($('#flytja').returnValue === 'ok') toast('Í alvöru útgáfunni birtist hér yfirlit: hve mörg spil fundust og hver ekki.'); });
+/* ── import a list ────────────────────────────────────────────────── */
+// The mockup asks Scryfall straight from the browser. The real version will look
+// cards up on the server, in a local copy of Scryfall's card list.
+
+const imp = { wish: false, found: [], missing: [] };
+
+function openImport(wish) {
+  imp.wish = wish;
+  R('imp-form').hidden = false; R('imp-review').hidden = true; R('imp-error').hidden = true;
+  $('#flytja-titill').textContent = wish ? 'Óskalisti: flytja inn lista' : 'Flytja inn lista';
+  R('imp-lede').textContent = wish
+    ? 'Mörg spil í einu á óskalistann. Límdu inn lista, eina línu á spil, eða settu inn CSV-skrá, t.d. „wishlist“ úr Moxfield eða Deckbox.'
+    : 'Mörg spil í einu. Límdu inn lista, eina línu á spil, eða settu inn CSV-skrá úr Moxfield, ManaBox, Deckbox eða TCGplayer.';
+  R('imp-binder-field').hidden = wish;
+  fillBinderSelects();
+  $('#flytja').showModal();
+  $('#flytja-texti').focus();
+}
+
+$('#flytja-skra').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  if (f.size > 5_000_000) { impError('Skráin er of stór (hámark 5 MB).'); return; }
+  $('#flytja-texti').value = await f.text();
+});
+
+function impError(msg) { const a = R('imp-error'); a.textContent = msg; a.hidden = !msg; }
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const toCard = (c) => {
+  const iu = c.image_uris ?? c.card_faces?.[0]?.image_uris ?? {};
+  return { id: c.id, oracle: c.oracle_id, name: c.name, set: c.set.toUpperCase(), setName: c.set_name, num: c.collector_number,
+    type: c.type_line ?? c.card_faces?.[0]?.type_line ?? '', rarity: c.rarity, img: iu.normal, small: iu.small, art: iu.art_crop, eur: c.prices?.eur, usd: c.prices?.usd };
+};
+let setCodes = null; // Deckbox names the set ("Commander 2021"); Scryfall wants its code
+async function setCodeFor(name) {
+  if (!name) return '';
+  if (!setCodes) {
+    try { const r = await (await fetch('https://api.scryfall.com/sets')).json(); setCodes = new Map(r.data.map((s) => [s.name.toLowerCase(), s.code])); }
+    catch { setCodes = new Map(); }
+  }
+  return setCodes.get(name.toLowerCase()) ?? '';
+}
+
+R('imp-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  impError('');
+  const rows = mergeRows(parseList($('#flytja-texti').value));
+  if (!rows.length) { impError('Enginn spil fundust í listanum. Ein lína á spil, t.d. „4 Lightning Bolt“.'); return; }
+  if (rows.length > 1500) { impError(`Listinn er með ${rows.length} mismunandi spil. Hámarkið í sýnishorninu er 1500.`); return; }
+  for (const r of rows) if (!r.set && r.setName) r.set = await setCodeFor(r.setName);
+
+  const go = R('imp-go'); go.disabled = true;
+  const found = []; const missing = [];
+  try {
+    // Scryfall's /cards/collection takes 75 cards per request, at most 2 requests a second.
+    for (let i = 0; i < rows.length; i += 75) {
+      go.textContent = `Les… ${Math.min(i + 75, rows.length)}/${rows.length}`;
+      const chunk = rows.slice(i, i + 75);
+      const ids = chunk.map((r) => (r.set && r.num ? { set: r.set, collector_number: r.num } : r.set ? { name: r.name, set: r.set } : { name: r.name.split(' // ')[0] }));
+      const res = await fetch('https://api.scryfall.com/cards/collection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifiers: ids }) });
+      if (!res.ok) throw new Error(String(res.status));
+      const { data } = await res.json();
+      for (const r of chunk) {
+        const n = r.name.toLowerCase();
+        const nameOk = (c) => c.name.toLowerCase() === n || c.name.toLowerCase().split(' // ')[0] === n.split(' // ')[0];
+        const hit = data.find((c) => r.set && r.num && c.set === r.set && c.collector_number.toLowerCase() === r.num.toLowerCase())
+          ?? data.find((c) => nameOk(c) && (!r.set || c.set === r.set));
+        hit ? found.push({ ...r, card: toCard(hit) }) : missing.push(r);
+      }
+      if (i + 75 < rows.length) await sleep(550);
+    }
+  } catch {
+    impError('Ekki náðist samband við Scryfall. Reyndu aftur eftir smá stund.');
+    return;
+  } finally { go.disabled = false; go.textContent = 'Lesa listann'; }
+
+  imp.found = found; imp.missing = missing;
+  showReview();
+});
+
+function showReview() {
+  const { found, missing, wish } = imp;
+  const binder = $('#flytja-mappa').value;
+  const total = found.reduce((a, r) => a + r.qty, 0);
+  const toTrade = wish ? 0 : found.reduce((a, r) => a + Math.min(r.trade, r.qty), 0);
+  R('imp-summary').innerHTML = `${total} spil fundust${found.length !== total ? ` (${found.length} mismunandi)` : ''}${missing.length ? `, <b>${missing.length} fundust ekki</b>` : ''}.`
+    + (wish ? ' Þau fara á óskalistann.' : ` Þau fara í möppuna <b>${esc(binderOf(binder).name)}</b>${toTrade && binder !== 'skipti' ? `, nema ${toTrade} sem eru merkt til skipta og fara í Skiptimöppuna` : ''}.`);
+  R('imp-miss').hidden = !missing.length;
+  R('imp-miss').innerHTML = missing.length ? `<p>Þessi fundust ekki. Lagaðu nafnið í listanum (Til baka) eða slepptu þeim:</p><ul>${missing.map((r) => `<li><code>${esc(r.line)}</code></li>`).join('')}</ul>` : '';
+  R('imp-table').innerHTML = found.length ? `<table class="m-table"><thead><tr><th class="num">Fj.</th><th>Spil</th><th class="hide-sm">Útgáfa</th>${wish ? '' : '<th></th>'}</tr></thead><tbody>${found.map((r) => `
+    <tr><td class="num">${r.qty}</td>
+      <td><span class="thumb"><img src="${r.card.small}" alt="" loading="lazy">${esc(r.card.name)}</span></td>
+      <td class="hide-sm">${esc(r.card.set)} · ${esc(r.card.num)}${r.foil ? ' <span class="badge foil">Foil</span>' : ''}${r.cond !== 'NM' ? ` <span class="tag">${r.cond}</span>` : ''}</td>
+      ${wish ? '' : `<td>${r.trade ? `<span class="badge want">${Math.min(r.trade, r.qty)} til skipta</span>` : ''}</td>`}</tr>`).join('')}</tbody></table>` : '';
+  const btn = R('imp-save');
+  btn.textContent = wish ? `Setja ${found.length} á óskalistann` : `Bæta ${total} spilum við`;
+  btn.disabled = !found.length;
+  R('imp-form').hidden = true; R('imp-review').hidden = false;
+}
+
+function saveImport() {
+  const binder = $('#flytja-mappa').value;
+  let n = 0;
+  for (const r of imp.found) {
+    if (!byName[r.card.name]) byName[r.card.name] = r.card; // the mockup keys cards by name
+    if (imp.wish) {
+      if (!wishlist.some((w) => w.name === r.card.name)) { wishlist.unshift({ name: r.card.name, qty: r.qty, high: false }); n++; }
+      continue;
+    }
+    const t = Math.min(r.trade, r.qty);
+    for (const [b, q] of [['skipti', t], [binder, r.qty - t]]) {
+      if (!q) continue;
+      const same = copies.find((c) => c.name === r.card.name && c.binder === b && c.foil === r.foil && c.cond === r.cond);
+      same ? (same.qty += q) : copies.push({ id: nextId++, name: r.card.name, binder: b, qty: q, foil: r.foil, cond: r.cond, tags: [] });
+      n += q;
+    }
+  }
+  $('#flytja').close();
+  toast(imp.wish ? `${n} spil komin á óskalistann.` : `${n} spil komin í safnið.`);
+  render();
+}
 for (const dlg of $$('dialog')) dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click outside closes
 
 document.getElementById('utskraning')?.addEventListener('click', async () => {
