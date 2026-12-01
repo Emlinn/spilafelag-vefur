@@ -35,6 +35,10 @@ DirectoryIndex index.php
     <FilesMatch "\.(css|js|svg|png|jpg|webp|ico|woff2|json|pdf|txt|xml)$">
         Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
+    # Spilin's files load each other as modules, which ?v= can't reach: ask the server every time (a 304 when unchanged).
+    <FilesMatch "^spil[^/]*\.(css|js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
     <FilesMatch "\.(mp4|webm)$">
         Header set Cache-Control "public, max-age=86400"
     </FilesMatch>

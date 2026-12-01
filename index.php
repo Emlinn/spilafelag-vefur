@@ -286,7 +286,7 @@ function serve_file(string $file, int $status = 200): never
     }
     send($status, $body, [
         'Content-Type' => TYPES[$ext] ?? 'application/octet-stream',
-        'Cache-Control' => $ext === 'html' ? 'no-cache' : (cfg('PROD') ? 'public, max-age=3600' : 'no-cache'),
+        'Cache-Control' => $ext === 'html' || str_starts_with(basename($real), 'spil') ? 'no-cache' : (cfg('PROD') ? 'public, max-age=3600' : 'no-cache'),
     ]);
 }
 
