@@ -14,7 +14,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181",
 "eur": "0.84",
 "usd": "1.45",
-"colors": ""
+"colors": "",
+"eurFoil": null
 },
 {
 "id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
@@ -30,7 +31,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117",
 "eur": "0.44",
 "usd": "0.47",
-"colors": ""
+"colors": "",
+"eurFoil": null
 },
 {
 "id": "a73297d2-580c-4174-a427-265f6916d09f",
@@ -46,7 +48,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg?1793021256",
 "eur": "0.23",
 "usd": "0.29",
-"colors": ""
+"colors": "",
+"eurFoil": null
 },
 {
 "id": "dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe",
@@ -62,7 +65,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/d/f/dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe.jpg?1783913339",
 "eur": "36.20",
 "usd": "38.12",
-"colors": "U"
+"colors": "U",
+"eurFoil": "34.68"
 },
 {
 "id": "9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b",
@@ -78,7 +82,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg?1783919146",
 "eur": "49.99",
 "usd": "67.86",
-"colors": "U"
+"colors": "U",
+"eurFoil": null
 },
 {
 "id": "861b5889-0183-4bee-afeb-a4b2aa700a8e",
@@ -94,7 +99,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/8/6/861b5889-0183-4bee-afeb-a4b2aa700a8e.jpg?1783915712",
 "eur": "42.47",
 "usd": "60.64",
-"colors": "W"
+"colors": "W",
+"eurFoil": "50.36"
 },
 {
 "id": "4645eebf-c9fc-4ee7-b646-61dc1205b4b0",
@@ -110,7 +116,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
 "eur": "1.70",
 "usd": "1.47",
-"colors": "W"
+"colors": "W",
+"eurFoil": null
 },
 {
 "id": "7673784e-db4b-43a1-8d55-1bb9fc1e284f",
@@ -126,7 +133,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008",
 "eur": "1.98",
 "usd": "0.74",
-"colors": "R"
+"colors": "R",
+"eurFoil": "2.75"
 },
 {
 "id": "4f616706-ec97-4923-bb1e-11a69fbaa1f8",
@@ -142,7 +150,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg?1783909630",
 "eur": "3.35",
 "usd": "3.93",
-"colors": "U"
+"colors": "U",
+"eurFoil": null
 },
 {
 "id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd",
@@ -158,7 +167,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
 "eur": "0.23",
 "usd": "0.26",
-"colors": "G"
+"colors": "G",
+"eurFoil": "0.69"
 },
 {
 "id": "d0d33d52-3d28-4635-b985-51e126289259",
@@ -174,7 +184,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/d/0/d0d33d52-3d28-4635-b985-51e126289259.jpg?1783930136",
 "eur": "21.53",
 "usd": "26.48",
-"colors": "BGUW"
+"colors": "BGUW",
+"eurFoil": "26.06"
 },
 {
 "id": "824b2d73-2151-4e5e-9f05-8f63e2bdcaa9",
@@ -190,7 +201,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/8/2/824b2d73-2151-4e5e-9f05-8f63e2bdcaa9.jpg?1783909065",
 "eur": "1.69",
 "usd": "2.43",
-"colors": "R"
+"colors": "R",
+"eurFoil": "2.09"
 },
 {
 "id": "9e2e3efb-75cb-430f-b9f4-cb58f3aeb91b",
@@ -206,7 +218,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/9/e/9e2e3efb-75cb-430f-b9f4-cb58f3aeb91b.jpg?1783921889",
 "eur": "11.30",
 "usd": "8.72",
-"colors": "R"
+"colors": "R",
+"eurFoil": "15.93"
 },
 {
 "id": "6340e0f3-7f9c-4d71-8daf-e1be5505eb5b",
@@ -222,7 +235,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/6/3/6340e0f3-7f9c-4d71-8daf-e1be5505eb5b.jpg?1783915629",
 "eur": "54.92",
 "usd": "61.35",
-"colors": "G"
+"colors": "G",
+"eurFoil": "64.98"
 },
 {
 "id": "f2c4f80e-84a0-463b-82c3-5c6503809351",
@@ -238,7 +252,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/f/2/f2c4f80e-84a0-463b-82c3-5c6503809351.jpg?1783909062",
 "eur": "21.46",
 "usd": "33.49",
-"colors": "G"
+"colors": "G",
+"eurFoil": "23.80"
 },
 {
 "id": "276f5cee-a501-4658-bd4d-7a044bf1ccbc",
@@ -254,7 +269,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg?1783907345",
 "eur": "23.42",
 "usd": "25.11",
-"colors": "G"
+"colors": "G",
+"eurFoil": "28.61"
 },
 {
 "id": "a24b4cb6-cebb-428b-8654-74347a6a8d63",
@@ -270,7 +286,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/a/2/a24b4cb6-cebb-428b-8654-74347a6a8d63.jpg?1783915679",
 "eur": "54.61",
 "usd": "63.97",
-"colors": "B"
+"colors": "B",
+"eurFoil": "57.79"
 },
 {
 "id": "f7f3dd95-bd14-4e0f-a388-444f9cf1b0dc",
@@ -286,7 +303,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/f/7/f7f3dd95-bd14-4e0f-a388-444f9cf1b0dc.jpg?1783915698",
 "eur": "54.89",
 "usd": "61.26",
-"colors": "U"
+"colors": "U",
+"eurFoil": "60.36"
 },
 {
 "id": "f3537373-ef54-4578-9d05-6216420ee349",
@@ -302,7 +320,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/f/3/f3537373-ef54-4578-9d05-6216420ee349.jpg?1783926893",
 "eur": "39.56",
 "usd": "53.88",
-"colors": "W"
+"colors": "W",
+"eurFoil": "64.31"
 },
 {
 "id": "492c2f9a-51e7-4e0f-9899-23bf43ea988b",
@@ -318,7 +337,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230",
 "eur": "8.52",
 "usd": "9.13",
-"colors": "G"
+"colors": "G",
+"eurFoil": null
 },
 {
 "id": "483fa1cb-1e35-44f2-a143-98c0f107f5ca",
@@ -334,7 +354,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/4/8/483fa1cb-1e35-44f2-a143-98c0f107f5ca.jpg?1783921926",
 "eur": "37.46",
 "usd": "47.16",
-"colors": "W"
+"colors": "W",
+"eurFoil": "40.70"
 },
 {
 "id": "8a6357d2-f77c-4df7-90cd-6e416e6405cc",
@@ -350,7 +371,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/8/a/8a6357d2-f77c-4df7-90cd-6e416e6405cc.jpg?1793021105",
 "eur": "1.29",
 "usd": "0.56",
-"colors": "BW"
+"colors": "BW",
+"eurFoil": null
 },
 {
 "id": "8ee0fdd4-1fb5-4160-b408-2c51ef4f85d0",
@@ -366,7 +388,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/8/e/8ee0fdd4-1fb5-4160-b408-2c51ef4f85d0.jpg?1783903458",
 "eur": "0.25",
 "usd": "0.25",
-"colors": "R"
+"colors": "R",
+"eurFoil": null
 },
 {
 "id": "e1da8b79-249b-439a-a0ad-c8784bd716df",
@@ -382,7 +405,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/e/1/e1da8b79-249b-439a-a0ad-c8784bd716df.jpg?1793021175",
 "eur": "4.99",
 "usd": "4.41",
-"colors": ""
+"colors": "",
+"eurFoil": null
 },
 {
 "id": "b281a308-ab6b-47b6-bec7-632c9aaecede",
@@ -398,7 +422,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/b/2/b281a308-ab6b-47b6-bec7-632c9aaecede.jpg?1783930173",
 "eur": "8.12",
 "usd": "8.02",
-"colors": "B"
+"colors": "B",
+"eurFoil": "24.18"
 },
 {
 "id": "a9738cda-adb1-47fb-9f4c-ecd930228c4d",
@@ -414,7 +439,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/a/9/a9738cda-adb1-47fb-9f4c-ecd930228c4d.jpg?1791803835",
 "eur": "34.22",
 "usd": "38.85",
-"colors": "R"
+"colors": "R",
+"eurFoil": "56.24"
 },
 {
 "id": "4d960186-4559-4af0-bd22-63baa15f8939",
@@ -430,7 +456,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/4/d/4d960186-4559-4af0-bd22-63baa15f8939.jpg?1783930103",
 "eur": "40.56",
 "usd": "38.03",
-"colors": ""
+"colors": "",
+"eurFoil": "50.38"
 },
 {
 "id": "d7183700-6941-4a3d-a581-4f33bea795e9",
@@ -446,7 +473,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/d/7/d7183700-6941-4a3d-a581-4f33bea795e9.jpg?1783915595",
 "eur": "37.65",
 "usd": "45.52",
-"colors": ""
+"colors": "",
+"eurFoil": "75.78"
 },
 {
 "id": "b4b36435-55b3-4615-8812-af41d4fc64d9",
@@ -462,7 +490,8 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/b/4/b4b36435-55b3-4615-8812-af41d4fc64d9.jpg?1783915656",
 "eur": "68.05",
 "usd": "77.09",
-"colors": "R"
+"colors": "R",
+"eurFoil": "88.15"
 },
 {
 "id": "d67be074-cdd4-41d9-ac89-0a0456c4e4b2",
@@ -478,6 +507,7 @@ export const CARDS = [
 "art": "https://cards.scryfall.io/art_crop/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
 "eur": "85.43",
 "usd": "101.08",
-"colors": "B"
+"colors": "B",
+"eurFoil": "94.50"
 }
 ];

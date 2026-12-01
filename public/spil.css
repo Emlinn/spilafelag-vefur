@@ -204,3 +204,8 @@ dialog#flytja { width: min(720px, calc(100vw - 32px)); }
 .sp-imp-miss p { margin: 0 0 6px; color: var(--danger) !important; }
 .sp-imp-miss ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 3px; max-height: 120px; overflow: auto; }
 .field .sp-hint { margin-top: 2px; }
+
+/* prices */
+.sp-tile .sub.price { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.facts.price { color: var(--fg-2) !important; font-variant-numeric: tabular-nums; }
+.sp-price-note { margin: 3rem 0 0; color: var(--faint); font-size: 13px; max-width: 46rem; }

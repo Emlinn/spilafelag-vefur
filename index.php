@@ -12,6 +12,7 @@ require_once __DIR__ . '/app/http.php';
 require_once __DIR__ . '/app/db.php';
 require_once __DIR__ . '/app/kennitala.php';
 require_once __DIR__ . '/app/adild.php';
+require_once __DIR__ . '/app/gengi.php';
 
 const TYPES = [
     'html' => 'text/html; charset=utf-8', 'css' => 'text/css; charset=utf-8',
@@ -52,6 +53,12 @@ function api(string $method, string $path): never
     // News from the board's dashboard, merged with efni.json's posts by site.js.
     if ($path === '/api/frettir' && $method === 'GET') {
         json_out(200, news(), ['Cache-Control' => 'no-cache']);
+    }
+    // Euro → króna, for card prices.
+    if ($path === '/api/gengi' && $method === 'GET') {
+        $g = eur_isk();
+        if (!$g) json_out(503, ['error' => t('Gengið fékkst ekki.', 'No exchange rate.')]);
+        json_out(200, $g, ['Cache-Control' => 'public, max-age=3600']);
     }
     // Upcoming events the board has put on the website, merged with efni.json's by site.js.
     if ($path === '/api/vidburdir' && $method === 'GET') {

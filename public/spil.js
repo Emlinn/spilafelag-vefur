@@ -12,6 +12,18 @@ const byName = Object.fromEntries(CARDS.map((c) => [c.name, c]));
 const card = (n) => byName[n];
 const shortName = (n) => n.split(',')[0];
 
+// Prices: Cardmarket's euro price from Scryfall, in krónur at the ECB rate (/api/gengi).
+// Under 1.000 kr. rounded to tens, above that to fifties: these are guides, not quotes.
+let RATE = null; // { eur_isk, date }
+const eurOf = (k, foil = false) => Number(foil ? (k.eurFoil ?? k.eur) : (k.eur ?? k.eurFoil)) || 0;
+const kr = (eur) => {
+  if (!RATE || !eur) return '';
+  const n = eur * RATE.eur_isk;
+  const r = Math.max(10, n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 50) * 50);
+  return `${String(r).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} kr.`;
+};
+const priceOf = (name, foil = false) => kr(eurOf(card(name), foil));
+
 /* ── sample data ──────────────────────────────────────────────────── */
 
 const ME = 'Emil';
@@ -117,8 +129,8 @@ function renderBinderHead() {
   const el = R('binder-head');
   if (st.binder === 'all') {
     const n = copies.reduce((a, c) => a + c.qty, 0);
-    const eur = copies.reduce((a, c) => a + c.qty * (Number(card(c.name).eur) || 0), 0);
-    el.innerHTML = `<div><h2>Allt safnið</h2><p>${n} spil í ${binders.length} möppum · um ${Math.round(eur).toLocaleString('is')} € að markaðsvirði</p></div>`;
+    const eur = copies.reduce((a, c) => a + c.qty * eurOf(card(c.name), c.foil), 0);
+    el.innerHTML = `<div><h2>Allt safnið</h2><p>${n} spil í ${binders.length} möppum${RATE ? ` · um ${kr(eur)} að markaðsvirði` : ''}</p></div>`;
     return;
   }
   const b = binderOf(st.binder);
@@ -178,18 +190,19 @@ function renderCollection() {
         <button class="art" type="button" data-card="${esc(c.name)}" aria-label="${esc(c.name)}"><img src="${k.img}" alt="" loading="lazy"><span class="badges">${badges(c)}</span></button>
         <div class="meta"><span class="name">${esc(c.name)}</span>
           <p class="sub">${st.binder === 'all' ? esc(c.where) : `${esc(k.set)} · ${esc(k.num)}${c.cond !== 'NM' ? ` · ${c.cond}` : ''}`}</p>
+          ${priceOf(c.name, c.foil) ? `<p class="sub price">${priceOf(c.name, c.foil)}${c.qty > 1 ? '/stk.' : ''}</p>` : ''}
           ${c.tags.length ? `<div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}</div>
       </div>`;
     }).join('')}</div>`;
   } else {
-    el.innerHTML = `<table class="m-table sp-table"><thead><tr><th></th><th>Spil</th><th class="hide-sm">Útgáfa</th><th>Fj.</th><th class="hide-sm">Mappa</th><th class="hide-sm">Merki</th><th class="num hide-sm">Verð</th></tr></thead><tbody>${list.map((c) => {
+    el.innerHTML = `<table class="m-table sp-table"><thead><tr><th></th><th>Spil</th><th class="hide-sm">Útgáfa</th><th>Fj.</th><th class="hide-sm">Mappa</th><th class="hide-sm">Merki</th><th class="num hide-sm">Verð stk.</th></tr></thead><tbody>${list.map((c) => {
       const k = card(c.name);
       return `<tr><td><input type="checkbox" data-sel="${c.ids.join(',')}" ${picked(c) ? 'checked' : ''} aria-label="Velja ${esc(c.name)}"></td>
         <td><button class="thumb" type="button" data-card="${esc(c.name)}"><img src="${k.small}" alt="" loading="lazy">${esc(c.name)}${c.foil ? ' <span class="badge foil">Foil</span>' : ''}</button></td>
         <td class="hide-sm">${esc(k.set)} · ${esc(k.num)}${st.binder === 'all' ? '' : `<small>${c.cond}</small>`}</td><td class="num">${c.qty}</td>
         <td class="hide-sm">${esc(c.where || binderOf(c.binder).name)}</td>
         <td class="hide-sm"><div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></td>
-        <td class="num hide-sm">${k.eur ? `${k.eur} €` : '—'}</td></tr>`;
+        <td class="num hide-sm">${priceOf(c.name, c.foil) || '—'}</td></tr>`;
     }).join('')}</tbody></table>`;
   }
 }
@@ -214,7 +227,8 @@ function openCard(name) {
     <img class="big" src="${k.img}" alt="${esc(name)}">
     <div>
       <h2 id="kort-titill">${esc(name)}</h2>
-      <p class="facts">${esc(k.type)} · ${esc(k.setName)} (${esc(k.set)} ${esc(k.num)})${k.eur ? ` · um ${k.eur} €` : ''}</p>
+      <p class="facts">${esc(k.type)} · ${esc(k.setName)} (${esc(k.set)} ${esc(k.num)})</p>
+      ${RATE && (k.eur || k.eurFoil) ? `<p class="facts price">${[k.eur ? `um ${kr(eurOf(k))}` : '', k.eurFoil ? `foil um ${kr(eurOf(k, true))}` : ''].filter(Boolean).join(' · ')}</p>` : ''}
       ${mine.length ? `<h3>Eintökin þín</h3><ul class="sp-copies">${mine.map((c) => `
         <li><div class="line"><b>${c.qty} ×</b>${c.foil ? '<span class="badge foil">Foil</span>' : ''}<span class="tag">${c.cond}</span>
           <label class="sr-only" for="mv${c.id}">Mappa</label>
@@ -275,7 +289,7 @@ function renderWishlist() {
     return `<li>
       <button class="thumb" type="button" data-card="${esc(w.name)}" aria-label="${esc(w.name)}"><img src="${k.small}" alt="" loading="lazy"></button>
       <div class="info"><h3>${esc(w.name)}${w.qty > 1 ? ` <span class="faint">×${w.qty}</span>` : ''}</h3>
-        <p>Hvaða útgáfa sem er${w.note ? ` · ${esc(w.note)}` : ''}</p>
+        <p>Hvaða útgáfa sem er${priceOf(w.name) ? ` · um ${priceOf(w.name)}` : ''}${w.note ? ` · ${esc(w.note)}` : ''}</p>
         <div class="who">${lines.length ? `<ul>${lines.map((o) => whoLine(o, w.name)).join('')}</ul>` : '<span class="muted">Enginn í félaginu á þetta til skipta enn. Þú sérð það hér um leið og einhver setur það í skiptimöppuna sína.</span>'}</div>
       </div>
       <div class="side"><button class="prio ${w.high ? 'high' : ''}" type="button" data-prio="${i}" title="Breyta forgangi">${w.high ? '★ Mikilvægt' : 'Venjulegt'}</button>
@@ -314,7 +328,7 @@ function renderClub() {
     const k = card(r.name);
     return `<div class="sp-tile"><button class="art" type="button" data-card="${esc(r.name)}" aria-label="${esc(r.name)}"><img src="${k.img}" alt="" loading="lazy">
       <span class="badges">${r.qty > 1 ? `<span class="badge">×${r.qty}</span>` : ''}${wish.has(r.name) ? '<span class="badge mine">Á óskalistanum þínum</span>' : ''}</span></button>
-      <div class="meta"><span class="name">${esc(r.name)}</span><span class="sp-owner">${av(r.who)} ${esc(r.who)}${r.trade ? '' : ` · <span class="sub">í ${esc(r.where)}</span>`}</span></div></div>`;
+      <div class="meta"><span class="name">${esc(r.name)}</span><span class="sp-owner">${av(r.who)} ${esc(r.who)}${r.trade ? '' : ` · <span class="sub">í ${esc(r.where)}</span>`}</span>${priceOf(r.name) ? `<p class="sub price">${priceOf(r.name)}</p>` : ''}</div></div>`;
   }).join('')}</div>` : `<div class="sp-empty">Ekkert fannst${q ? ` fyrir „${esc(st.cq)}“` : ''}. ${st.scope === 'trade' ? 'Prófaðu „Öll sýnd söfn“.' : ''}</div>`;
 }
 
@@ -493,7 +507,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const toCard = (c) => {
   const iu = c.image_uris ?? c.card_faces?.[0]?.image_uris ?? {};
   return { id: c.id, oracle: c.oracle_id, name: c.name, set: c.set.toUpperCase(), setName: c.set_name, num: c.collector_number,
-    type: c.type_line ?? c.card_faces?.[0]?.type_line ?? '', rarity: c.rarity, img: iu.normal, small: iu.small, art: iu.art_crop, eur: c.prices?.eur, usd: c.prices?.usd };
+    type: c.type_line ?? c.card_faces?.[0]?.type_line ?? '', rarity: c.rarity, img: iu.normal, small: iu.small, art: iu.art_crop, eur: c.prices?.eur, eurFoil: c.prices?.eur_foil, usd: c.prices?.usd };
 };
 let setCodes = null; // Deckbox names the set ("Commander 2021"); Scryfall wants its code
 async function setCodeFor(name) {
@@ -546,8 +560,9 @@ function showReview() {
   const { found, missing, wish } = imp;
   const binder = $('#flytja-mappa').value;
   const total = found.reduce((a, r) => a + r.qty, 0);
+  const value = kr(found.reduce((a, r) => a + r.qty * eurOf(r.card, r.foil), 0));
   const toTrade = wish ? 0 : found.reduce((a, r) => a + Math.min(r.trade, r.qty), 0);
-  R('imp-summary').innerHTML = `${total} spil fundust${found.length !== total ? ` (${found.length} mismunandi)` : ''}${missing.length ? `, <b>${missing.length} fundust ekki</b>` : ''}.`
+  R('imp-summary').innerHTML = `${total} spil fundust${found.length !== total ? ` (${found.length} mismunandi)` : ''}${value ? `, um ${value} að verðmæti` : ''}${missing.length ? `, <b>${missing.length} fundust ekki</b>` : ''}.`
     + (wish ? ' Þau fara á óskalistann.' : ` Þau fara í möppuna <b>${esc(binderOf(binder).name)}</b>${toTrade && binder !== 'skipti' ? `, nema ${toTrade} sem eru merkt til skipta og fara í Skiptimöppuna` : ''}.`);
   R('imp-miss').hidden = !missing.length;
   R('imp-miss').innerHTML = missing.length ? `<p>Þessi fundust ekki. Lagaðu nafnið í listanum (Til baka) eða slepptu þeim:</p><ul>${missing.map((r) => `<li><code>${esc(r.line)}</code></li>`).join('')}</ul>` : '';
@@ -589,5 +604,14 @@ document.getElementById('utskraning')?.addEventListener('click', async () => {
   await fetch('api/utskraning', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
   location.href = './';
 });
+
+fetch('api/gengi').then((r) => (r.ok ? r.json() : null)).then((g) => {
+  if (!g?.eur_isk) return;
+  RATE = g;
+  const [y, m, d] = (g.date || '').split('-').map(Number);
+  R('price-note').textContent = `Verð er meðalverð á Cardmarket (í gegnum Scryfall), umreiknað í krónur á gengi Seðlabanka Evrópu${d ? ` ${d}.${m}.${y}` : ''}: 1 € = ${String(g.eur_isk).replace('.', ',')} kr. Það er til viðmiðunar, ekki tilboð.`;
+  R('price-note').hidden = false;
+  render();
+}).catch(() => {});
 
 showTab();
